@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="eng">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, intial-scale=1.0">
+        <script src="https://accounts.google.com/gsi/client" async defer></script>
+        <title>Login</title>
+        <style>
+            body {
+               margin: 0;
+               padding: 0;
+               font-family: Arial, Helvetica, sans-serif;
+               background-color: white;
+               display: flex;
+               justify-content: center;
+               align-items: center;
+               height: 100vh;    
+            }
+            .login-card {
+               background: white;
+               padding: 50px;
+               border-radius: 12px;
+               border: 1px solid;
+               box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+               text-align: center;
+               max-width: 400px;
+               width: 90%;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="login-container">
+            <div class="login-card">
+                <h1>Welcome Back</h1>
+                <p>Lorem ipsum dolor sit amet, consectetuer adipiscing elit</p>
+
+                <div id="g_id_onload"
+                    data-client_id="520679685172-a7mq5l31me4m4gv8pl7vdvej8otg6ssf.apps.googleusercontent.com"
+                    data-callback="handleCredentialResponse">
+                </div>
+                <div class="g_id_signin" data-type="standard"></div>
+                    
+                <script>
+                    function handleCredentialResponse(response) {
+                        console.log("Login Successful");
+                        fetchSheetData();
+                        
+                    }
+                    const SPREADSHEET_ID = '1LyWatsSgH3HnL5sK459ua84XZOXLkbqpEHXZvLRnmqU';
+                    const API_KEY = 'AIzaSyDRFlLE7noFXew_lBcgCdc_9zSIZIeaWik';
+                    const RANGE = 'Sheet1!A2:Z';
+
+                    async function fetchSheetData() {
+                        const URL = `https://sheets.googleapis.com/v4/spreadsheets/${SPREADSHEET_ID}/values/${RANGE}?key=${API_KEY}`;
+
+                        try {
+                            const response = await fetch(URL);
+                            const data = await response.json();
+                            
+                            if (data.values) {
+                                sessionStorage.setItem('sheetData', JSON.stringify(data.values));
+                                window.location.href = "table.html";
+                            } else {
+                                alert("Login worked, but the Google Sheet is empty or the Range is wrong!");
+                            }
+                        } catch (error) {
+                            alert("Error fetching Google Sheet. Check your API Key and Sheet sharing settings.");
+                            console.error
+                        }
+                    }
+                </script>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
